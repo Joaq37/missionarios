@@ -1,0 +1,1462 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Missionários</title>
+<meta name="description" content="Missionários: o site de encontros de quem apoia o Partido Missão.">
+<meta name="theme-color" content="#0B0B0B">
+<meta property="og:title" content="Missionários — encontre seu par na Missão">
+<meta property="og:description" content="Deslize, dê match e converse com quem também apoia a Missão.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFD500'/%3E%3Cpath d='M16 26s-9-5.5-11.5-10.9C2.7 11.1 5.1 6.2 9.6 6.2c2.5 0 4.3 1.3 5.1 2.9.8-1.6 2.6-2.9 5.1-2.9 4.5 0 6.9 4.9 5.1 8.9C22.5 20.5 16 26 16 26z' fill='%230B0B0B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&display=swap" rel="stylesheet"></noscript>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+:root{
+  --y:#FFD500; --y2:#FFE45C; --ink:#0B0B0B;
+  --bg:#0B0B0B; --s1:#151515; --s2:#1F1F1F; --line:#2C2C2C;
+  --fg:#FFFFFF; --mut:#9A9A9A; --red:#FF5A5A;
+  --head:68px;
+  --font:'Archivo',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:disabled{cursor:default}
+input,textarea{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.ic{display:inline-grid;place-items:center;line-height:0}
+#app{min-height:100vh;display:flex;flex-direction:column}
+#app > .empty{flex:1}
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 32px}
+
+/* ---------- botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font-weight:800;font-size:15px;letter-spacing:.04em;text-transform:uppercase;transition:transform .1s,opacity .15s,filter .15s;text-decoration:none}
+.btn:hover:not(:disabled){filter:brightness(1.08)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.5}
+.btn.full{width:100%}
+.btn-y{background:var(--y);color:var(--ink)}
+.btn-k{background:var(--ink);color:#fff}
+.btn-w{background:#fff;color:var(--ink)}
+.btn-ghost{border:2px solid var(--line);color:var(--fg)}
+.btn-ghost:hover{border-color:var(--mut)}
+.btn-ghost-k{border:2px solid var(--ink);color:var(--ink)}
+.btn-red{background:var(--red);color:#fff}
+.link{font-weight:700;font-size:14px;color:var(--mut);text-decoration:underline;padding:10px 0}
+.link:hover{color:#fff}
+.link.danger{color:var(--red)}
+.icon-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--fg);flex:none}
+.icon-btn:hover{background:var(--s2)}
+
+/* ---------- cabeçalho do site ---------- */
+.site-head{position:sticky;top:0;z-index:30;height:var(--head);flex:none;background:var(--bg);border-bottom:1px solid var(--line)}
+.site-head .wrap{height:100%;display:flex;align-items:center;gap:24px}
+.site-head.light{background:var(--y);color:var(--ink);border-bottom:0}
+.site-nav{display:flex;gap:6px;align-items:center;margin-left:auto}
+.site-nav a{display:flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;font-weight:700;font-size:15px;color:#cfcfcf;text-decoration:none;cursor:pointer}
+.site-nav a:hover{color:#fff;background:var(--s1)}
+.site-nav a.on{color:var(--ink);background:var(--y)}
+.site-nav .dot{width:9px;height:9px;border-radius:50%;background:var(--y)}
+.site-nav a.on .dot{background:var(--ink)}
+.head-right{display:flex;align-items:center;gap:18px;margin-left:auto}
+.site-nav + .head-right{margin-left:12px;padding-left:18px;border-left:1px solid var(--line)}
+.head-right .link{padding:0}
+.site-head.light .link{color:var(--ink)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.01em;text-transform:uppercase;text-decoration:none;color:inherit}
+.logo-mark{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:var(--y);color:var(--ink);flex:none}
+.logo.dark .logo-mark{background:var(--ink);color:var(--y)}
+.pill{font-size:10px;font-weight:800;letter-spacing:.1em;padding:3px 7px;border-radius:6px;background:var(--s2);color:var(--y);margin-left:2px}
+.logo.dark .pill{background:var(--ink)}
+.main{flex:1;min-height:0;position:relative}
+.page-title{font-size:40px;font-weight:900;letter-spacing:-.03em;margin:0 0 6px;text-transform:uppercase}
+.page-sub{margin:0;color:var(--mut);line-height:1.5;font-size:16px}
+
+/* ---------- página inicial ---------- */
+.hero{background:var(--y);color:var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:72px;align-items:center;padding-top:64px;padding-bottom:84px;min-height:calc(100vh - var(--head) - 260px)}
+.hero h2{font-size:clamp(64px,7vw,96px);font-weight:900;line-height:.9;letter-spacing:-.045em;margin:0 0 26px;text-transform:uppercase}
+.hero h2 em{font-style:normal;background:var(--ink);color:var(--y);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p{font-size:20px;line-height:1.5;margin:0 0 22px;max-width:36ch;font-weight:500}
+.hero small{display:block;font-size:13px;line-height:1.5;opacity:.75;max-width:52ch}
+.hero small a{color:var(--ink)}
+.auth-card{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:22px;padding:30px;box-shadow:10px 10px 0 var(--ink)}
+.auth{display:flex;flex-direction:column;gap:12px}
+.auth h3{margin:0 0 6px;font-size:26px;font-weight:900;letter-spacing:-.02em}
+.auth-card .inp{background:#fff;color:var(--ink);border:2px solid #d6d6d6}
+.auth-card .inp:focus{border-color:var(--ink)}
+.auth-card .link{color:var(--ink);padding:4px 0;text-align:left}
+.auth-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.stripes{height:12px;background:repeating-linear-gradient(-45deg,var(--ink) 0 12px,var(--y) 12px 24px)}
+.how{padding:72px 0 80px}
+.how h3{font-size:13px;font-weight:800;color:var(--y);text-transform:uppercase;letter-spacing:.14em;margin:0 0 22px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:24px}
+.step .n{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--y);color:var(--ink);font-weight:900;margin-bottom:16px}
+.step b{display:block;font-size:18px;margin-bottom:6px}
+.step p{margin:0;color:#c9c9c9;line-height:1.5;font-size:15px}
+.foot{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:13px}
+.foot .wrap{display:flex;justify-content:space-between;gap:24px}
+.foot a{color:var(--mut)}
+
+/* ---------- painéis ---------- */
+.panel{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:24px;min-height:0;overflow:auto}
+.panel-title{font-size:12px;font-weight:800;color:var(--y);text-transform:uppercase;letter-spacing:.12em;margin:0 0 16px}
+
+/* ---------- descobrir ---------- */
+.disc{height:calc(100vh - var(--head));display:grid;grid-template-columns:270px minmax(340px,430px) minmax(0,1fr);gap:28px;padding-top:24px;padding-bottom:24px}
+.disc .panel{align-self:stretch}
+.discover{display:flex;flex-direction:column;min-height:0}
+.stack{position:relative;flex:1;min-height:0}
+.card{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:var(--s2);touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 12px 30px rgba(0,0,0,.55);will-change:transform;cursor:grab}
+.card:active{cursor:grabbing}
+.card.back{transform:scale(.95) translateY(12px);opacity:.5}
+.card.static{cursor:pointer;touch-action:auto}
+.card .ph{position:absolute;inset:0;background-size:cover;background-position:center;background-color:var(--s2)}
+.card .bars{position:absolute;top:8px;left:10px;right:10px;display:flex;gap:4px;z-index:2}
+.card .bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}
+.card .bars i.on{background:#fff}
+.card .grad{position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(to top,rgba(0,0,0,.95),rgba(0,0,0,.55) 45%,transparent);pointer-events:none}
+.card .info{position:absolute;left:0;right:0;bottom:0;padding:18px 60px 20px 20px;z-index:2;pointer-events:none}
+.card h2{margin:0;font-size:31px;font-weight:900;letter-spacing:-.02em;line-height:1.05;overflow-wrap:anywhere}
+.card h2 span{font-weight:500;font-size:26px;margin-left:8px}
+.card .bio{margin:10px 0 0;font-size:14px;line-height:1.4;color:#e6e6e6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.chip.y{background:var(--y);color:var(--ink)}
+.stamp{position:absolute;top:46px;z-index:3;font-weight:900;font-size:36px;letter-spacing:.04em;padding:2px 14px;border:5px solid;border-radius:12px;opacity:0;text-transform:uppercase;pointer-events:none}
+.stamp.like{left:22px;color:var(--y);border-color:var(--y);transform:rotate(-14deg)}
+.stamp.nope{right:22px;color:#fff;border-color:#fff;transform:rotate(14deg)}
+.info-btn{position:absolute;right:14px;bottom:22px;z-index:3;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.info-btn:hover{background:rgba(255,255,255,.35)}
+.actions{flex:none;display:flex;justify-content:center;align-items:center;gap:30px;padding:16px 0 4px}
+.round{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;transition:transform .12s}
+.round:hover{transform:scale(1.07)}
+.round:active{transform:scale(.92)}
+.round.no{border:2px solid #fff;color:#fff}
+.round.yes{background:var(--y);color:var(--ink);box-shadow:0 6px 20px rgba(255,213,0,.25)}
+.kbd-hint{flex:none;text-align:center;font-size:12px;color:var(--mut);padding-top:8px}
+.kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;font-weight:700;color:#ddd}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:var(--s2);display:block}
+.det-empty{color:var(--mut);line-height:1.5}
+
+/* ---------- formulário ---------- */
+.form{display:grid;grid-template-columns:340px minmax(0,600px);gap:56px;justify-content:center;padding-top:40px;padding-bottom:40px;align-items:start}
+.form-head{grid-column:1/-1;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.col-photos{position:sticky;top:calc(var(--head) + 24px)}
+.col-photos .sec-title:first-child,.col-fields > .sec-title:first-child{margin-top:0}
+.sec-title{font-size:12px;font-weight:800;color:var(--y);text-transform:uppercase;letter-spacing:.12em;margin:32px 0 14px}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{aspect-ratio:3/4;border-radius:14px;background:var(--s1);border:2px dashed var(--line);position:relative;overflow:hidden;display:grid;place-items:center;color:var(--mut);width:100%}
+.slot:hover{border-color:var(--y);color:var(--y)}
+.slot.filled{border:0;background-size:cover;background-position:center;cursor:pointer}
+.slot .x{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
+.slot .main-tag{position:absolute;left:6px;bottom:6px;background:var(--y);color:var(--ink);font-size:10px;font-weight:800;padding:3px 7px;border-radius:6px;text-transform:uppercase;letter-spacing:.05em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:block;margin-bottom:16px}
+.field>span{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+.inp{width:100%;height:50px;border-radius:12px;background:var(--s1);border:1.5px solid var(--line);padding:0 14px;outline:none;font-size:16px}
+.inp:focus{border-color:var(--y)}
+.inp[type=date]{color-scheme:dark}
+textarea.inp{height:120px;padding:12px 14px;resize:vertical;line-height:1.4}
+.at{position:relative}
+.at::before{content:'@';position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mut);font-weight:700}
+.at .inp{padding-left:32px}
+.verified{display:flex;align-items:center;gap:8px;font-weight:700}
+.verified small{color:var(--mut);font-weight:600;margin-left:auto;font-size:12px}
+.seg{display:flex;background:var(--s1);border:1.5px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;min-height:40px;border-radius:9px;font-weight:700;font-size:14px;color:var(--mut);padding:0 6px}
+.seg button:hover{color:#fff}
+.seg button.on{background:var(--y);color:var(--ink)}
+.panel .seg{background:var(--bg)}
+.hint{font-size:12px;color:var(--mut);margin-top:7px;line-height:1.45}
+.counter{text-align:right}
+.center{text-align:center}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;color:#ddd;margin-top:26px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--y);flex:none;margin:1px 0 0}
+.savebar{position:sticky;bottom:0;z-index:5;background:linear-gradient(transparent,var(--bg) 40%);padding:28px 0 22px}
+.savebar .wrap{display:flex;justify-content:flex-end;gap:12px}
+.savebar .btn{min-width:260px}
+
+/* faixa de idade (dois controles) */
+.range-label{display:flex;justify-content:space-between;font-weight:700;font-size:13px;margin-bottom:4px}
+.range-label b{color:var(--y)}
+.range{position:relative;height:40px}
+.range .track,.range .fill{position:absolute;top:18px;height:4px;border-radius:2px}
+.range .track{left:0;right:0;background:var(--line)}
+.range .fill{background:var(--y)}
+.range input{position:absolute;left:0;width:100%;top:8px;height:24px;margin:0;-webkit-appearance:none;appearance:none;background:none;pointer-events:none}
+.range input::-webkit-slider-runnable-track{background:none;height:24px}
+.range input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:24px;height:24px;border-radius:50%;background:var(--y);border:4px solid var(--ink);box-shadow:0 0 0 1.5px var(--y);cursor:pointer}
+.range input::-moz-range-track{background:none}
+.range input::-moz-range-thumb{pointer-events:auto;width:18px;height:18px;border-radius:50%;background:var(--y);border:4px solid var(--ink);cursor:pointer}
+
+/* ---------- janelas (modais) ---------- */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;display:flex;align-items:center;justify-content:center;padding:32px;animation:fade .15s}
+.sheet{position:relative;width:100%;max-width:500px;max-height:calc(100vh - 64px);overflow:auto;background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:30px;animation:up .2s ease-out}
+.sheet.wide{max-width:860px}
+.sheet > .btn{margin-top:10px}
+.sheet-x{position:absolute;top:12px;right:12px;z-index:2;background:var(--s1);border:1px solid var(--line)}
+.sheet-title{font-size:24px;font-weight:900;margin:0 0 14px;letter-spacing:-.02em;padding-right:40px}
+.sheet-text{color:#ccc;line-height:1.5;margin:0 0 14px}
+@keyframes up{from{transform:translateY(16px);opacity:0}}
+@keyframes fade{from{opacity:0}}
+.menu-item{display:flex;width:100%;padding:16px 4px;font-weight:700;font-size:16px;border-bottom:1px solid var(--line);text-align:left;text-decoration:none}
+.menu-item:hover{color:var(--y)}
+.menu-item:last-child{border-bottom:0}
+.menu-item.danger{color:var(--red)}
+.radio{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);font-weight:600;cursor:pointer}
+.radio input{width:20px;height:20px;accent-color:var(--y);margin:0}
+.det{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.det-photos{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.det-photos img{height:min(62vh,520px);aspect-ratio:3/4;object-fit:cover;border-radius:16px;scroll-snap-align:start;flex:none;background:var(--s2)}
+.det-name{font-size:32px;font-weight:900;letter-spacing:-.02em;margin:0 0 8px;line-height:1.05}
+.det-name span{font-weight:500}
+.rows{margin-top:16px}
+.row{padding:12px 0;border-top:1px solid var(--line)}
+.row small{display:block;font-size:11px;font-weight:800;color:var(--y);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.row div{line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.xlink{display:inline-flex;align-items:center;gap:6px;color:var(--y);font-weight:700;font-size:14px;text-decoration:none}
+.xlink:hover{text-decoration:underline}
+.unv{font-size:11px;font-weight:700;color:var(--mut);border:1px solid var(--line);padding:1px 6px;border-radius:6px}
+
+/* ---------- match ---------- */
+.match{position:fixed;inset:0;z-index:60;background:var(--y);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;animation:fade .2s;overflow:hidden}
+.match::before,.match::after{content:'';position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(-45deg,var(--ink) 0 12px,transparent 12px 24px)}
+.match::before{top:0}.match::after{bottom:0}
+.match h2{font-size:96px;font-weight:900;letter-spacing:-.045em;margin:0;line-height:.88;text-transform:uppercase;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.match .pair{display:flex;margin:32px 0 20px}
+.match .pair div{width:150px;height:150px;border-radius:50%;border:5px solid var(--ink);background-size:cover;background-position:center;background-color:var(--ink)}
+.match .pair div+div{margin-left:-28px}
+.match p{font-size:19px;font-weight:600;margin:0 0 26px}
+.match .btn{width:100%;max-width:340px;margin-top:10px}
+
+/* ---------- matches / conversas ---------- */
+.mx{height:calc(100vh - var(--head));display:grid;grid-template-columns:350px minmax(0,1fr);gap:24px;padding-top:24px;padding-bottom:24px}
+.mx-list{padding:20px 0}
+.mx-list .panel-title{padding:0 20px}
+.mx-list .sec-title{padding:0 20px;margin:22px 0 10px}
+.mx-list .sec-title:first-child{margin-top:0}
+.mx-chat{padding:0;display:flex;flex-direction:column;overflow:hidden}
+.new-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 16px 4px}
+.new-row button{text-align:center;font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 0;border-radius:10px}
+.new-row button:hover{background:var(--s2)}
+.av{border-radius:50%;background-size:cover;background-position:center;background-color:var(--s2);flex:none;display:block}
+.new-row .av{width:60px;height:60px;border:3px solid var(--y);margin:0 auto 6px}
+.conv{display:flex;align-items:center;gap:12px;padding:10px 20px;width:100%;text-align:left}
+.conv:hover{background:var(--s2)}
+.conv.on{background:var(--s2);box-shadow:inset 3px 0 0 var(--y)}
+.conv .av{width:52px;height:52px}
+.conv .t{flex:1;min-width:0}
+.conv b{display:block;font-size:16px}
+.conv p{margin:3px 0 0;color:var(--mut);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv.unread p{color:#fff;font-weight:700}
+.udot{width:10px;height:10px;border-radius:50%;background:var(--y);flex:none}
+
+/* ---------- chat ---------- */
+.chat{display:flex;flex-direction:column;height:100%;min-height:0;animation:fade .15s}
+.chat-top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);flex:none}
+.chat-top .av{width:46px;height:46px}
+.chat-top .who{flex:1;min-width:0}
+.chat-top b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msgs{flex:1;overflow:auto;padding:20px 24px;display:flex;flex-direction:column;gap:6px}
+.msg{max-width:62%;padding:9px 14px 7px;border-radius:18px;font-size:15px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--y);color:var(--ink);border-bottom-right-radius:6px}
+.msg.them{align-self:flex-start;background:var(--s2);border-bottom-left-radius:6px}
+.msg time{display:block;font-size:10px;opacity:.6;margin-top:3px;text-align:right}
+.chat-empty{margin:auto;text-align:center;color:var(--mut);max-width:32ch;line-height:1.5}
+.chat-empty b{display:block;color:var(--y);font-size:24px;font-weight:900;text-transform:uppercase;margin-bottom:6px}
+.composer-wrap{flex:none;border-top:1px solid var(--line);padding:14px 18px 12px}
+.composer{display:flex;gap:10px;align-items:flex-end}
+.composer textarea{flex:1;min-height:46px;max-height:140px;border-radius:23px;background:var(--bg);border:1.5px solid var(--line);padding:12px 18px;resize:none;outline:none;font-size:15px;line-height:1.3}
+.composer textarea:focus{border-color:var(--y)}
+.send{width:46px;height:46px;border-radius:50%;background:var(--y);color:var(--ink);display:grid;place-items:center;flex:none}
+.send:disabled{opacity:.35}
+.chat-note{font-size:11px;color:var(--mut);padding-top:8px}
+
+/* ---------- meu perfil ---------- */
+.profile{display:grid;grid-template-columns:380px minmax(0,560px);gap:56px;justify-content:center;padding-top:40px;padding-bottom:60px;align-items:start}
+.preview{position:relative;aspect-ratio:3/4;width:100%;position:sticky;top:calc(var(--head) + 24px)}
+.preview .card{box-shadow:none;border:1px solid var(--line)}
+.prof-actions{display:flex;gap:12px;margin-top:24px}
+.prof-actions .btn{flex:1}
+
+/* ---------- vazio / carregando / toast ---------- */
+.empty{height:100%;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--mut);gap:12px;line-height:1.5}
+.empty b{color:#fff;font-size:22px;font-weight:900}
+.empty .btn{min-width:220px}
+.empty .ic{color:var(--y)}
+.spin{width:30px;height:30px;border:3px solid var(--line);border-top-color:var(--y);border-radius:50%;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.slot .spin{width:24px;height:24px}
+#toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(16px);background:#fff;color:var(--ink);padding:13px 20px;border-radius:14px;font-weight:700;font-size:14px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:100;max-width:560px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#toast.show{opacity:1;transform:translateX(-50%)}
+/* ---------- telas pequenas (celular e tablet em pé) ---------- */
+.only-mobile{display:none!important}
+@media (max-width:1100px){
+  .disc{grid-template-columns:230px minmax(300px,400px) minmax(0,1fr);gap:20px}
+  .wrap{padding:0 20px}
+}
+@media (max-width:900px){
+  .only-mobile{display:revert!important}
+  .wrap{padding:0 14px}
+  /* cabeçalho: logo + sair em cima, menu ocupando a largura embaixo */
+  .site-head{height:auto}
+  .site-head .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;row-gap:8px;column-gap:12px}
+  .site-head.light .wrap{min-height:60px}
+  .logo{font-size:17px}
+  .logo-mark{width:30px;height:30px}
+  .site-nav{order:3;width:100%;margin-left:0;gap:4px}
+  .site-nav a{flex:1;justify-content:center;padding:0 8px;font-size:14px;height:38px}
+  .site-nav + .head-right{margin-left:auto;padding-left:0;border-left:0}
+  .head-right{margin-left:auto}
+  .page-title{font-size:30px}
+  /* página inicial */
+  .hero .wrap{grid-template-columns:1fr;gap:28px;padding-top:28px;padding-bottom:40px;min-height:0}
+  .hero h2{font-size:clamp(44px,13vw,72px);margin-bottom:16px}
+  .hero p{font-size:17px}
+  .auth-card{padding:22px;box-shadow:6px 6px 0 var(--ink)}
+  .how{padding:44px 0 48px}
+  .steps{grid-template-columns:1fr 1fr;gap:12px}
+  .foot .wrap{flex-direction:column;gap:10px}
+  /* descobrir: cartão primeiro, depois detalhes e filtros */
+  .disc{height:auto;grid-template-columns:1fr;gap:16px;padding-top:12px;padding-bottom:24px}
+  .discover{order:1;height:calc(100vh - var(--head) - 24px);height:calc(100dvh - var(--head) - 24px)}
+  .disc > aside[aria-label="Perfil em destaque"]{order:2}
+  .disc > aside[aria-label="Filtros"]{order:3}
+  .disc .panel{overflow:visible}
+  .actions{padding-top:12px}
+  .round{width:60px;height:60px}
+  .card h2{font-size:27px}
+  .card h2 span{font-size:22px}
+  .thumbs{grid-template-columns:repeat(3,1fr)}
+  .mob-more{text-align:center;padding:6px 0 0;font-size:13px}
+  .kbd-hint,.kbd-tip{display:none}
+  .chip,.info-btn{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(0,0,0,.45)}
+  .chip.y{background:var(--y)}
+  .card{box-shadow:0 6px 16px rgba(0,0,0,.45)}
+  /* matches: lista ou conversa, uma de cada vez */
+  .mx{height:calc(100vh - var(--head));height:calc(100dvh - var(--head));grid-template-columns:1fr;padding-top:12px;padding-bottom:12px}
+  .mx > .mx-chat{display:none}
+  .mx.chatting > .mx-list{display:none}
+  .mx.chatting > .mx-chat{display:flex}
+  .chat-top{padding:10px 10px;gap:8px}
+  .chat-top .btn{display:none}
+  .msgs{padding:14px 12px}
+  .msg{max-width:82%}
+  .composer-wrap{padding:10px 10px 10px}
+  /* meu perfil e formulário */
+  .profile{grid-template-columns:1fr;gap:24px;padding-top:20px;padding-bottom:40px}
+  .preview{position:relative;top:auto;max-width:360px;margin:0 auto}
+  .prof-actions{flex-direction:column}
+  .form{grid-template-columns:1fr;gap:8px;padding-top:20px;padding-bottom:12px}
+  .form-head{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:12px}
+  .col-photos{position:static}
+  .col-fields > .sec-title:first-child{margin-top:28px}
+  .two{grid-template-columns:1fr;gap:0}
+  .savebar{padding:20px 0 14px}
+  .savebar .btn{width:100%;min-width:0}
+  /* janelas */
+  .scrim{padding:12px}
+  .sheet{padding:22px 18px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px)}
+  .det{grid-template-columns:1fr;gap:18px}
+  .det-photos img{height:min(52vh,440px)}
+  .match h2{font-size:clamp(52px,15vw,80px)}
+  .match .pair div{width:112px;height:112px}
+  #toast{max-width:calc(100% - 28px);bottom:20px}
+}
+@media (max-width:420px){
+  .steps{grid-template-columns:1fr}
+  .site-nav a{font-size:13px;padding:0 4px}
+  .new-row{grid-template-columns:repeat(4,1fr)}
+}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script src="config.js"></script>
+<script>
+  // conecta antes no servidor do banco, para a primeira resposta chegar mais rápido
+  (function(){ var u = (window.MISSAO_CONFIG || {}).SUPABASE_URL; if (!u) return;
+    var l = document.createElement('link'); l.rel = 'preconnect'; l.href = u; l.crossOrigin = ''; document.head.appendChild(l); })();
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+// =====================================================================
+//  MISSIONÁRIOS — app inteiro num arquivo só
+// =====================================================================
+const CFG = Object.assign({ SUPABASE_URL:'', SUPABASE_ANON_KEY:'', AUTH_MODE:'x', X_PROVIDER:'twitter', PORTA_VOZES:[] }, window.MISSAO_CONFIG || {});
+const DEMO = !CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY;
+const app = document.getElementById('app');
+const LOADING = '__carregando__';
+// veio pelo link "trocar senha" do e-mail? (lido antes do Supabase limpar o endereço)
+const RECOVERY_LINK = /type=recovery/.test(location.hash + location.search);
+const HANDLE_RE = /^[A-Za-z0-9_]{1,15}$/;
+
+// ---------- utilidades ----------
+function el(tag, attrs, ...kids){
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})){
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k === 'style' && typeof v === 'object') Object.assign(n.style, v);
+    else if (k.startsWith('on') && typeof v === 'function') n.addEventListener(k.slice(2), v);
+    else if (k === 'html') n.innerHTML = v;            // só para ícones fixos deste arquivo
+    else n.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat(Infinity)){
+    if (c == null || c === false || c === '') continue;
+    n.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return n;
+}
+const I = {
+  heart:'<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.6-4.7-9.7-9.3C.8 8.4 2.9 4.3 6.8 4.3c2.1 0 3.6 1.1 4.3 2.4.7-1.3 2.2-2.4 4.3-2.4 3.9 0 6 4.1 4.5 7.4C19.6 16.3 12 21 12 21z"/></svg>',
+  heartS:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.6-4.7-9.7-9.3C.8 8.4 2.9 4.3 6.8 4.3c2.1 0 3.6 1.1 4.3 2.4.7-1.3 2.2-2.4 4.3-2.4 3.9 0 6 4.1 4.5 7.4C19.6 16.3 12 21 12 21z"/></svg>',
+  heartBig:'<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7.6-4.7-9.7-9.3C.8 8.4 2.9 4.3 6.8 4.3c2.1 0 3.6 1.1 4.3 2.4.7-1.3 2.2-2.4 4.3-2.4 3.9 0 6 4.1 4.5 7.4C19.6 16.3 12 21 12 21z"/></svg>',
+  x:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  xs:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  plus:'<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  cards:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="13" height="17" rx="3"/><path d="M4 7v11a3 3 0 0 0 3 3h9"/></svg>',
+  chat:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  user:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>',
+  filter:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>',
+  back:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+  dots:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
+  send:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5l.01 6.6L15 12 3.01 13.9z"/></svg>',
+  info:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 11v6M12 7.2v.1"/></svg>',
+  xlogo:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
+  check:'<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#FFD500"/><path d="M7 12.5l3.2 3.2L17.5 8.5" fill="none" stroke="#0B0B0B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+};
+const icon = (n) => el('span', { class:'ic', html:I[n] });
+const logo = (dark) => el('div', { class:'logo' + (dark ? ' dark' : '') }, el('span', { class:'logo-mark' }, icon('heartS')), 'Missionários', DEMO && el('span', { class:'pill' }, 'DEMO'));
+
+// ---------- cabeçalho do site e navegação por endereço (#descobrir, #matches, #perfil) ----------
+const TABS = ['descobrir', 'matches', 'perfil'];
+const hashTab = () => { const t = location.hash.slice(1); return TABS.includes(t) ? t : null; };
+function go(t){
+  if (location.hash !== '#' + t) history.pushState(null, '', '#' + t);
+  renderMain(t);
+}
+window.addEventListener('popstate', () => {
+  const t = hashTab();
+  if (t && me && isComplete(me) && document.querySelector('.site-nav')) renderMain(t);
+});
+// mede o cabeçalho (no celular ele tem duas linhas) para as páginas caberem na tela
+function syncHead(){
+  const h = document.querySelector('.site-head');
+  if (h) document.documentElement.style.setProperty('--head', h.offsetHeight + 'px');
+}
+window.addEventListener('resize', syncHead);
+// active: aba marcada; null = só logo (cadastro); 'publico' = página inicial
+function siteHead(active, right){
+  const navLink = (id, label) => el('a', { href: '#' + id, class: active === id ? 'on' : '', 'aria-current': active === id ? 'page' : null,
+    onclick: (e) => { e.preventDefault(); go(id); } }, label, id === 'matches' && el('span', { class:'dot', hidden:true }));
+  const logged = active && active !== 'publico';
+  return el('header', { class: 'site-head' + (active === 'publico' ? ' light' : '') }, el('div', { class:'wrap' },
+    logo(active === 'publico'),
+    logged && el('nav', { class:'site-nav', 'aria-label':'Menu principal' },
+      navLink('descobrir', 'Descobrir'), navLink('matches', 'Matches'), navLink('perfil', 'Meu perfil')),
+    el('div', { class:'head-right' }, right)));
+}
+
+let toastT;
+function toast(text){
+  const t = document.getElementById('toast');
+  t.textContent = text; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2800);
+}
+function errMsg(e){
+  const m = e?.message || String(e || 'Erro');
+  if (/Failed to fetch|NetworkError/i.test(m)) return 'Sem conexão com o servidor. Tente de novo.';
+  return m;
+}
+function ageOf(d){
+  if (!d) return null;
+  const [y, m, dd] = String(d).slice(0, 10).split('-').map(Number);
+  const n = new Date();
+  let a = n.getFullYear() - y;
+  if (n.getMonth() + 1 < m || (n.getMonth() + 1 === m && n.getDate() < dd)) a--;
+  return a;
+}
+function maxBirth(){ const d = new Date(); d.setFullYear(d.getFullYear() - 18); return d.toISOString().slice(0, 10); }
+const hhmm = (iso) => new Date(iso).toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' });
+const bgUrl = (u) => u ? { backgroundImage: `url("${u}")` } : {};
+const smallPath = (p) => /\/v2-[^/]+\.jpg$/.test(p || '') ? p.replace(/\.jpg$/, '-p.jpg') : p;
+const firstPhoto = (p) => bgUrl(api.photoUrl((p.photos || [])[0], true));
+// baixa a foto antes de ela aparecer, para o próximo cartão não surgir vazio
+const preloaded = new Set();
+function preload(url){ if (!url || preloaded.has(url)) return; preloaded.add(url); const i = new Image(); i.decoding = 'async'; i.src = url; }
+const fil = (p) => p.sex === 'F' ? 'Filiada' : 'Filiado';
+
+async function compress(file, max, quality){
+  let src;
+  try { src = await createImageBitmap(file, { imageOrientation:'from-image' }); }
+  catch {
+    src = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('Formato de imagem não suportado (tente JPG ou PNG)')); i.src = URL.createObjectURL(file); });
+  }
+  const s = Math.min(1, max / Math.max(src.width, src.height));
+  const c = document.createElement('canvas');
+  c.width = Math.round(src.width * s); c.height = Math.round(src.height * s);
+  c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+  return await new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('Não consegui processar a imagem')), 'image/jpeg', quality));
+}
+const blobToDataUrl = (b) => new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(b); });
+
+// "visto por último" de cada conversa, para a bolinha de não lido
+const SEEN_KEY = 'missionarios_seen';
+let seen = {}; try { seen = JSON.parse(localStorage.getItem(SEEN_KEY)) || {}; } catch {}
+function markSeen(mid, at){ seen[mid] = at || new Date().toISOString(); try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch {} }
+function isUnread(m){
+  if (!m.last_body) return !seen[m.match_id];
+  return m.last_sender !== api.uid && (!seen[m.match_id] || m.last_at > seen[m.match_id]);
+}
+
+// =====================================================================
+//  BACKEND 1 — Supabase (produção)
+// =====================================================================
+async function makeSupabaseApi(){
+  const { createClient } = window.supabase || await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm');
+  const sb = createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+  let uid = null;
+  const ok = ({ data, error }) => { if (error) throw error; return data; };
+  let recovering = RECOVERY_LINK;
+  sb.auth.onAuthStateChange((e, s) => { uid = s?.user?.id || null; if (e === 'PASSWORD_RECOVERY') recovering = true; });
+  return {
+    mode: ['anonimo', 'email'].includes(CFG.AUTH_MODE) ? CFG.AUTH_MODE : 'x',
+    get uid(){ return uid; },
+    get recovering(){ return recovering; },
+    async resetPassword(email){ ok(await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname })); },
+    async setPassword(password){ ok(await sb.auth.updateUser({ password })); recovering = false; },
+    async signUp(email, password){
+      const d = ok(await sb.auth.signUp({ email, password }));
+      if (!d.session) throw new Error('Confira seu e-mail para confirmar a conta e depois entre.');
+      uid = d.user.id;
+    },
+    async signIn(email, password){ const d = ok(await sb.auth.signInWithPassword({ email, password })); uid = d.user.id; },
+    async session(){ const { data } = await sb.auth.getSession(); uid = data.session?.user?.id || null; return !!uid; },
+    async login(kind){
+      if (this.mode === 'anonimo' || kind === 'anonimo'){ const d = ok(await sb.auth.signInAnonymously()); uid = d.user.id; return true; }
+      ok(await sb.auth.signInWithOAuth({ provider: CFG.X_PROVIDER || 'twitter', options: { redirectTo: location.origin + location.pathname } }));
+      return false; // a página vai para o X e volta logada
+    },
+    async logout(){ await sb.auth.signOut(); uid = null; },
+    async getMe(){ return ok(await sb.from('profiles').select('*').eq('id', uid).single()); },
+    async saveMe(f){ return ok(await sb.from('profiles').update(f).eq('id', uid).select().single()); },
+    async claimHandle(h){ ok(await sb.rpc('claim_handle', { p_handle: h })); },
+    // small = versão leve (miniaturas, bolinhas); só existe nas fotos enviadas a partir da versão "v2-"
+    photoUrl(p, small){ return p ? sb.storage.from('fotos').getPublicUrl(small ? smallPath(p) : p).data.publicUrl : ''; },
+    async uploadPhoto(file){
+      const [big, little] = await Promise.all([compress(file, 1080, 0.8), compress(file, 420, 0.72)]);
+      const path = `${uid}/v2-${crypto.randomUUID()}.jpg`;
+      const opts = { contentType:'image/jpeg', upsert:false, cacheControl:'31536000' };   // nome único: pode guardar por 1 ano
+      const [a, b] = await Promise.all([
+        sb.storage.from('fotos').upload(path, big, opts),
+        sb.storage.from('fotos').upload(smallPath(path), little, opts)]);
+      ok(a); ok(b);
+      return path;
+    },
+    async removePhotos(paths){
+      const all = paths.flatMap(p => smallPath(p) !== p ? [p, smallPath(p)] : [p]);
+      if (all.length) await sb.storage.from('fotos').remove(all);
+    },
+    async deck(){ return ok(await sb.rpc('deck', { p_limit: 30 })) || []; },
+    async swipe(id, liked){ return ok(await sb.rpc('swipe', { p_target:id, p_liked:liked })); },
+    async matches(){ return ok(await sb.rpc('my_matches')) || []; },
+    async messages(mid){ return ok(await sb.from('messages').select('*').eq('match_id', mid).order('id', { ascending:true }).limit(500)); },
+    async send(mid, body){ return ok(await sb.from('messages').insert({ match_id: mid, body }).select().single()); },
+    async unmatch(mid){ ok(await sb.from('matches').delete().eq('id', mid)); },
+    async report(target, reason){ ok(await sb.from('reports').insert({ reported: target, reason })); },
+    async deleteAccount(photos){ await this.removePhotos(photos || []).catch(() => {}); ok(await sb.rpc('delete_me')); await sb.auth.signOut(); uid = null; },
+    subscribe(onMsg, onMatch){
+      const ch = sb.channel('rt-' + uid)
+        .on('postgres_changes', { event:'INSERT', schema:'public', table:'messages' }, p => onMsg(p.new))
+        .on('postgres_changes', { event:'INSERT', schema:'public', table:'matches' }, p => onMatch(p.new))
+        .subscribe();
+      return () => sb.removeChannel(ch);
+    },
+  };
+}
+
+// =====================================================================
+//  BACKEND 2 — Demonstração (sem servidor, perfis fictícios)
+// =====================================================================
+function fakePhoto(initials, v){
+  const pal = [['#FFD500','#0B0B0B'],['#0B0B0B','#FFD500'],['#EFEFEF','#0B0B0B'],['#222222','#FFFFFF'],['#FFE45C','#2A2A2A']];
+  const [bg, fg] = pal[v % pal.length];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800"><rect width="600" height="800" fill="${bg}"/><path d="M0 ${140 + v * 37} L600 ${40 + v * 53} L600 ${150 + v * 53} L0 ${250 + v * 37}Z" fill="${fg}" opacity=".08"/><circle cx="300" cy="330" r="125" fill="${fg}"/><path d="M50 800c0-180 112-290 250-290s250 110 250 290z" fill="${fg}"/><text x="300" y="362" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="92" fill="${bg}">${initials}</text></svg>`;
+  return 'data:image/svg+xml,' + encodeURIComponent(svg);
+}
+const FAKE_SRC = [
+  ['Ana Clara','F',24,'Economia, café sem açúcar e debate até de madrugada. Bora panfletar juntos?',true],
+  ['Beatriz','F',27,'Advogada. Menos burocracia, mais livro. Me chama pra um sebo no domingo.',false],
+  ['Camila','F',22,'Engenharia, corro 5 km todo domingo. Procuro alguém pra dividir o fone no ato.',true],
+  ['Daniela','F',31,'Empreendedora, odeio fila de cartório e amo cachorro. Nessa ordem? Depende do dia.',true],
+  ['Fernanda','F',29,'Médica residente. Pouco tempo livre, então capricha na primeira mensagem.',false],
+  ['Gabriela','F',35,'Professora de história. Vai ter que aguentar eu explicando a República Velha no jantar.',true],
+  ['Isabela','F',20,'Primeira eleição como missionária. Ainda aprendendo, mas com muita vontade.',false],
+  ['Bruno','M',26,'Dev, vivo no X. Se você sabe o que é um PL e como ele tramita, já gostei.',true],
+  ['Caio','M',30,'Engenheiro civil. Faço churrasco e planilha com o mesmo carinho.',true],
+  ['Diego','M',23,'Direito. Treino jiu-jitsu e leio Bastiat no ônibus.',false],
+  ['Eduardo','M',34,'Pequeno empresário. Quero alguém pra mudar o país e escolher o restaurante.',true],
+  ['Felipe','M',28,'Jornalista. Encontro ideal: livraria e pastel de feira.',false],
+  ['Gustavo','M',40,'Pai de pet, ciclista, eleitor convicto. Bora conversar.',true],
+  ['Henrique','M',21,'Estudante de economia. Explico custo de oportunidade de graça.',false],
+];
+const REPLIES = ['Oi! Que bom que deu match 😄','Haha, adorei sua bio','Você vai no próximo ato?','Também acho! Me conta mais','Bora marcar um café?','Quem te trouxe pra Missão?','Kkkkk verdade','Sério? Também sou de SP'];
+function buildFakes(){
+  const year = new Date().getFullYear();
+  const pv = CFG.PORTA_VOZES || [];
+  return FAKE_SRC.map(([name, sex, age, bio, filiado], i) => {
+    const ini = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+    return {
+      id: 'fake' + i, name, sex, bio, filiado, verified: true,
+      twitter: name.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, '').toLowerCase() + (10 + i * 7),
+      birth_date: `${year - age - 1}-${String((i % 12) + 1).padStart(2, '0')}-15`,
+      show_me: sex === 'F' ? 'M' : (i % 4 === 0 ? 'T' : 'F'), age_min: 18, age_max: 99,
+      photos: Array.from({ length: 1 + (i % 3) }, (_, k) => fakePhoto(ini, i + k)),
+      filiacao: filiado ? String(100000 + i * 7919).slice(0, 6) : null,
+      porta_voz: pv.length ? pv[i % pv.length] : '',
+      likesYou: i % 3 !== 2,
+    };
+  });
+}
+function makeDemoApi(){
+  const KEY = 'missionarios_demo_v1';
+  const empty = () => ({ me:null, swiped:{}, matches:[], msgs:{}, seq:1 });
+  let db; try { db = JSON.parse(localStorage.getItem(KEY)) || empty(); } catch { db = empty(); }
+  const save = () => {
+    try { localStorage.setItem(KEY, JSON.stringify(db)); }
+    catch (e){ if (e?.name === 'QuotaExceededError') toast('O navegador ficou sem espaço — use menos fotos na demonstração'); }
+  };
+  const people = buildFakes();
+  const byId = (id) => people.find(p => p.id === id);
+  let L = { msg(){}, match(){} };
+  const now = () => new Date().toISOString();
+  return {
+    mode: 'demo', uid: 'me',
+    async session(){ return !!db.me; },
+    async login(){
+      if (!db.me){ db.me = { id:'me', twitter:'', verified:false, name:'', birth_date:null, sex:null, show_me:'T', age_min:18, age_max:99, bio:'', photos:[], filiado:false, filiacao:'', porta_voz:'' }; save(); }
+      return true;
+    },
+    async logout(){ db = empty(); try { localStorage.removeItem(KEY); localStorage.removeItem(SEEN_KEY); } catch {} seen = {}; },
+    async getMe(){ return { ...db.me }; },
+    async saveMe(f){ Object.assign(db.me, f); if (!db.me.filiado) db.me.filiacao = null; save(); return { ...db.me }; },
+    async claimHandle(h){ db.me.twitter = h; save(); },
+    photoUrl: (p) => p || '',
+    async uploadPhoto(file){ return await blobToDataUrl(await compress(file, 640, 0.72)); },
+    async removePhotos(){},
+    async deck(){
+      const me = db.me, myAge = ageOf(me.birth_date), btw = (v, a, b) => v >= a && v <= b;
+      return people.filter(p => !(p.id in db.swiped)
+        && (me.show_me === 'T' || p.sex === me.show_me)
+        && (p.show_me === 'T' || p.show_me === me.sex)
+        && btw(ageOf(p.birth_date), me.age_min, me.age_max)
+        && (myAge == null || btw(myAge, p.age_min, p.age_max)))
+        .sort(() => Math.random() - 0.5);
+    },
+    async swipe(id, liked){
+      db.swiped[id] = liked; let mid = null;
+      if (liked && byId(id)?.likesYou){ mid = db.seq++; db.matches.push({ id: mid, other: id, created_at: now() }); db.msgs[mid] = []; }
+      save(); return mid;
+    },
+    async matches(){
+      return db.matches.map(m => {
+        const ms = db.msgs[m.id] || [], l = ms[ms.length - 1];
+        return { match_id: m.id, created_at: m.created_at, other: byId(m.other), last_body: l?.body, last_at: l?.created_at, last_sender: l?.sender };
+      }).sort((a, b) => (b.last_at || b.created_at).localeCompare(a.last_at || a.created_at));
+    },
+    async messages(mid){ return [...(db.msgs[mid] || [])]; },
+    async send(mid, body){
+      const m = { id: db.seq++, match_id: mid, sender: 'me', body, created_at: now() };
+      (db.msgs[mid] ||= []).push(m); save();
+      const match = db.matches.find(x => x.id === mid);
+      setTimeout(() => {
+        if (!db.msgs[mid]) return;
+        const r = { id: db.seq++, match_id: mid, sender: match.other, body: REPLIES[Math.floor(Math.random() * REPLIES.length)], created_at: now() };
+        db.msgs[mid].push(r); save(); L.msg(r);
+      }, 1300 + Math.random() * 1500);
+      return m;
+    },
+    async unmatch(mid){ db.matches = db.matches.filter(m => m.id !== mid); delete db.msgs[mid]; save(); },
+    async report(){},
+    async deleteAccount(){ await this.logout(); },
+    subscribe(onMsg, onMatch){ L = { msg: onMsg, match: onMatch }; return () => { L = { msg(){}, match(){} }; }; },
+  };
+}
+
+// =====================================================================
+//  ESTADO + INÍCIO
+// =====================================================================
+let api, me;
+let deck = [], deckLoaded = false, swipedNow = new Set();
+let matchesCache = [], justMatched = new Set();
+let tab = 'descobrir', openChatId = null, chatAppend = null, unsub = null, currentFling = null, leaveEditor = null, mxUI = null;
+const MAX_FOTOS = 3;
+const fotosDe = (p) => (p.photos || []).slice(0, MAX_FOTOS);
+const isComplete = (p) => !!(p && p.twitter && p.name && p.birth_date && p.sex && (p.photos || []).length && (DEMO || p.consent_at));
+
+async function boot(){
+  app.replaceChildren(el('div', { class:'empty' }, el('div', { class:'spin' })));
+  try {
+    api = DEMO ? makeDemoApi() : await makeSupabaseApi();
+    if (!(await api.session())) return renderLanding();
+    if (api.recovering) return renderNewPassword();
+    await afterLogin();
+  } catch (e){
+    console.error(e);
+    app.replaceChildren(el('div', { class:'empty' }, el('b', {}, 'Algo deu errado'), el('span', {}, errMsg(e)),
+      el('button', { class:'btn btn-y', onclick: () => location.reload() }, 'Tentar de novo')));
+  }
+}
+async function afterLogin(){
+  me = await api.getMe();
+  if (!isComplete(me)) return renderEditor(true);
+  startRealtime();
+  api.saveMe({ last_active: new Date().toISOString() }).then(p => { me = p; }).catch(() => {});
+  loadMatches().catch(() => {});
+  renderMain(hashTab() || 'descobrir');
+}
+function startRealtime(){
+  if (unsub) return;
+  unsub = api.subscribe(
+    (m) => {
+      if (chatAppend) chatAppend(m);
+      if (m.sender !== api.uid && openChatId !== m.match_id) toast('Nova mensagem 💬');
+      refreshMatchesView();
+    },
+    (mt) => {
+      if (justMatched.has(mt.id)) return;
+      toast('Você tem um novo match! 💛');
+      refreshMatchesView();
+    });
+}
+async function loadMatches(){ matchesCache = await api.matches(); refreshBadge(); return matchesCache; }
+function refreshMatchesView(){
+  loadMatches().then(() => { if (tab === 'matches') drawMatches(); }).catch(() => {});
+}
+function refreshBadge(){
+  const d = document.querySelector('.site-nav .dot');
+  if (d) d.hidden = !matchesCache.some(isUnread);
+}
+
+// =====================================================================
+//  TELA: ENTRADA
+// =====================================================================
+function authForm(){
+  let signup = true;
+  const email = el('input', { class:'inp', type:'email', placeholder:'seu@email.com', autocomplete:'email', required:true, 'aria-label':'E-mail' });
+  const pw = el('input', { class:'inp', type:'password', placeholder:'Senha (mínimo 6 caracteres)', minlength:6, required:true, 'aria-label':'Senha' });
+  const btn = el('button', { class:'btn btn-k full', type:'submit' });
+  const title = el('h3');
+  const sw = el('button', { type:'button', class:'link', onclick: () => { signup = !signup; draw(); email.focus(); } });
+  const forgot = el('button', { type:'button', class:'link', onclick: () => openForgot(email.value.trim()) }, 'Esqueci minha senha');
+  const draw = () => {
+    title.textContent = signup ? 'Crie sua conta' : 'Entre na sua conta';
+    btn.textContent = signup ? 'Criar conta' : 'Entrar';
+    sw.textContent = signup ? 'Já tenho conta — entrar' : 'Ainda não tenho conta — criar';
+    pw.setAttribute('autocomplete', signup ? 'new-password' : 'current-password');
+    forgot.hidden = signup;
+  };
+  const nice = (e) => {
+    const m = e?.message || '';
+    if (/Invalid login credentials/i.test(m)) return 'E-mail ou senha incorretos.';
+    if (/already registered|already exists/i.test(m)) return 'Esse e-mail já tem conta. Toque em “Já tenho conta — entrar”.';
+    if (/at least 6|weak/i.test(m)) return 'A senha precisa ter pelo menos 6 caracteres.';
+    if (/rate limit|too many/i.test(m)) return 'Muitas tentativas. Espere alguns minutos.';
+    if (/invalid.*email|email.*invalid/i.test(m)) return 'E-mail inválido.';
+    return errMsg(e);
+  };
+  const form = el('form', { class:'auth', onsubmit: async (e) => {
+    e.preventDefault(); btn.disabled = true;
+    try {
+      if (signup) await api.signUp(email.value.trim(), pw.value);
+      else await api.signIn(email.value.trim(), pw.value);
+      await afterLogin();
+    } catch (err){ toast(nice(err)); btn.disabled = false; }
+  } }, title, email, pw, btn, el('div', { class:'auth-links' }, sw, forgot));
+  draw(); return form;
+}
+
+function openForgot(prefill){
+  const email = el('input', { class:'inp', type:'email', placeholder:'seu@email.com', autocomplete:'email', 'aria-label':'E-mail', value: prefill || '' });
+  const btn = el('button', { class:'btn btn-y full', type:'submit' }, 'Enviar link');
+  const s = sheet(el('h3', { class:'sheet-title' }, 'Esqueci minha senha'),
+    el('p', { class:'sheet-text' }, 'Digite o e-mail da sua conta. Vamos mandar um link para você criar uma senha nova. Confira também a caixa de spam.'),
+    el('form', { class:'auth', onsubmit: async (e) => {
+      e.preventDefault();
+      const v = email.value.trim();
+      if (!/^\S+@\S+\.\S+$/.test(v)) return toast('Digite um e-mail válido.');
+      btn.disabled = true;
+      try { await api.resetPassword(v); s.close(); toast('Pronto! Se esse e-mail tiver conta, o link chega em instantes.'); }
+      catch (err){ toast(/rate limit|too many|seconds/i.test(err?.message || '') ? 'Muitos pedidos agora. Tente de novo em alguns minutos.' : errMsg(err)); btn.disabled = false; }
+    } }, email, btn));
+}
+
+function renderNewPassword(){
+  const pw = el('input', { class:'inp', type:'password', minlength:6, required:true, placeholder:'Nova senha (mínimo 6 caracteres)', autocomplete:'new-password', 'aria-label':'Nova senha' });
+  const pw2 = el('input', { class:'inp', type:'password', minlength:6, required:true, placeholder:'Repita a nova senha', autocomplete:'new-password', 'aria-label':'Repita a nova senha' });
+  const btn = el('button', { class:'btn btn-k full', type:'submit' }, 'Salvar nova senha');
+  app.replaceChildren(siteHead('publico'), heroPage(
+    [el('h2', {}, 'Nova ', el('em', {}, 'senha'), '.'),
+     el('p', {}, 'Escolha uma senha nova para a sua conta e volte a deslizar.')],
+    el('form', { class:'auth', onsubmit: async (e) => {
+      e.preventDefault();
+      if (pw.value.length < 6) return toast('A senha precisa ter pelo menos 6 caracteres.');
+      if (pw.value !== pw2.value) return toast('As duas senhas não são iguais.');
+      btn.disabled = true;
+      try {
+        await api.setPassword(pw.value);
+        history.replaceState(null, '', location.pathname);
+        toast('Senha alterada!');
+        await afterLogin();
+      } catch (err){ toast(errMsg(err)); btn.disabled = false; }
+    } }, el('h3', {}, 'Nova senha'), pw, pw2, btn)), siteFoot());
+}
+
+// faixa amarela com texto à esquerda e um cartão branco à direita
+function heroPage(left, card){
+  return el('section', { class:'hero' },
+    el('div', { class:'wrap' }, el('div', {}, left), el('div', { class:'auth-card' }, card)),
+    el('div', { class:'stripes' }));
+}
+function siteFoot(){
+  return el('footer', { class:'foot' }, el('div', { class:'wrap' },
+    el('span', {}, 'Projeto independente feito por apoiadores, sem vínculo oficial com o Partido Missão. Só para maiores de 18 anos.'),
+    el('a', { href:'privacidade.html', target:'_blank', rel:'noopener' }, 'Política de privacidade')));
+}
+
+function renderLanding(){
+  const emailMode = !DEMO && api.mode === 'email';
+  const label = DEMO ? 'Ver demonstração' : api.mode === 'x' ? [icon('xlogo'), 'Entrar com o X'] : 'Entrar';
+  const card = emailMode ? authForm() : el('div', { class:'auth' },
+    el('h3', {}, DEMO ? 'Veja como funciona' : 'Entre para começar'),
+    el('button', { class:'btn btn-k full', onclick: (e) => doLogin(e) }, label),
+    !DEMO && api.mode === 'x' && CFG.ALLOW_ANON !== false &&
+      el('button', { class:'link', onclick: (e) => doLogin(e, 'anonimo') }, 'Entrar sem o X (seu @ aparece como “não verificado”)'));
+  const step = (n, t, d) => el('div', { class:'step' }, el('span', { class:'n' }, n), el('b', {}, t), el('p', {}, d));
+  app.replaceChildren(
+    siteHead('publico', el('a', { class:'link', href:'privacidade.html', target:'_blank', rel:'noopener' }, 'Privacidade')),
+    heroPage([
+      el('h2', {}, 'Encontre seu par na ', el('em', {}, 'Missão'), '.'),
+      el('p', {}, 'O site de encontros de quem apoia o Partido Missão. Crie sua conta, monte seu perfil com o seu @ do X e comece a conhecer gente que pensa como você.'),
+      el('small', {},
+        DEMO ? 'Modo demonstração: os perfis são fictícios e tudo fica salvo só neste navegador. ' : '',
+        'Só para maiores de 18 anos. ',
+        el('a', { href:'privacidade.html', target:'_blank', rel:'noopener' }, 'Veja como cuidamos dos seus dados'), '.')], card),
+    el('section', { class:'how' }, el('div', { class:'wrap' },
+      el('h3', {}, 'Como funciona'),
+      el('div', { class:'steps' },
+        step(1, 'Crie seu perfil', 'Até 3 fotos, uma bio, seu @ do X, sua filiação e o seu porta-voz favorito.'),
+        step(2, 'Escolha quem ver', 'Filtre por homens ou mulheres e pela faixa de idade que você procura.'),
+        step(3, 'Curta ou passe', 'Arraste o cartão para a direita para curtir e para a esquerda para passar.'),
+        step(4, 'Deu match? Converse', 'Quando os dois se curtem, abre uma conversa só de texto, sem fotos.')))),
+    siteFoot());
+}
+async function doLogin(e, kind){
+  const b = e.currentTarget; b.disabled = true;
+  try { if (await api.login(kind)) await afterLogin(); }
+  catch (err){ toast(errMsg(err)); b.disabled = false; }
+}
+
+// =====================================================================
+//  TELA: CRIAR / EDITAR PERFIL
+// =====================================================================
+function seg(options, value, onChange){
+  const wrap = el('div', { class:'seg', role:'radiogroup' });
+  const draw = () => wrap.replaceChildren(...options.map(([v, l]) => el('button', {
+    type:'button', class: v === value ? 'on' : '', role:'radio', 'aria-checked': String(v === value),
+    onclick: () => { value = v; draw(); onChange(v); } }, l)));
+  draw(); return wrap;
+}
+function ageRange(min, max, onChange){
+  const TOP = 70;
+  const lo = el('input', { type:'range', min:18, max:TOP, value: Math.min(min, TOP), 'aria-label':'Idade mínima' });
+  const hi = el('input', { type:'range', min:18, max:TOP, value: Math.min(max, TOP), 'aria-label':'Idade máxima' });
+  const fill = el('div', { class:'fill' }), label = el('b');
+  const upd = (src) => {
+    let a = +lo.value, b = +hi.value;
+    if (a > b){ if (src === lo) lo.value = a = b; else hi.value = b = a; }
+    const pct = v => (v - 18) / (TOP - 18) * 100;
+    fill.style.left = pct(a) + '%'; fill.style.width = (pct(b) - pct(a)) + '%';
+    label.textContent = `${a} – ${b === TOP ? TOP + '+' : b} anos`;
+    onChange(a, b === TOP ? 99 : b);
+  };
+  lo.oninput = () => upd(lo); hi.oninput = () => upd(hi);
+  const node = el('div', {}, el('div', { class:'range-label' }, el('span', {}, 'Idade'), label),
+    el('div', { class:'range' }, el('div', { class:'track' }), fill, lo, hi));
+  upd(); return node;
+}
+
+function renderEditor(onboarding){
+  currentFling = null;
+  const st = { photos:[...(me.photos || [])], added:[], removed:[], sex: me.sex, show_me: me.show_me || 'T',
+               filiado: !!me.filiado, age_min: me.age_min || 18, age_max: me.age_max || 99 };
+  const editHandle = !me.verified;
+
+  // fotos
+  const grid = el('div', { class:'photos' });
+  const phHint = el('div', { class:'hint' });
+  const fileIn = el('input', { type:'file', accept:'image/*', multiple:true, hidden:true, onchange: onFiles });
+  function drawPhotos(){
+    grid.replaceChildren(...Array.from({ length: Math.max(MAX_FOTOS, st.photos.length) }, (_, i) => {
+      const p = st.photos[i];
+      if (p === LOADING) return el('div', { class:'slot' }, el('div', { class:'spin' }));
+      if (!p) return el('button', { type:'button', class:'slot', 'aria-label':'Adicionar foto', onclick: () => fileIn.click() }, icon('plus'));
+      return el('div', { class:'slot filled', style: bgUrl(api.photoUrl(p, true)), title: i ? 'Toque para tornar principal' : 'Foto principal',
+          onclick: () => { if (i && !st.photos.includes(LOADING)){ st.photos.splice(i, 1); st.photos.unshift(p); drawPhotos(); } } },
+        i === 0 && el('span', { class:'main-tag' }, 'Principal'),
+        el('button', { type:'button', class:'x', 'aria-label':'Remover foto', onclick: (ev) => {
+          ev.stopPropagation();
+          st.photos.splice(st.photos.indexOf(p), 1);
+          if (st.added.includes(p)){ st.added = st.added.filter(x => x !== p); api.removePhotos([p]).catch(() => {}); }
+          else st.removed.push(p);
+          drawPhotos();
+        } }, icon('xs')));
+    }));
+    const n = st.photos.filter(p => p !== LOADING).length;
+    phHint.textContent = n > MAX_FOTOS ? `${n}/${MAX_FOTOS} fotos · agora o limite é ${MAX_FOTOS}. Remova ${n - MAX_FOTOS} para salvar.` : `${n}/${MAX_FOTOS} fotos · mínimo 1. Toque numa foto para torná-la a principal.`;
+  }
+  async function onFiles(){
+    const files = [...fileIn.files].slice(0, Math.max(0, MAX_FOTOS - st.photos.length)); fileIn.value = '';
+    for (const f of files){
+      st.photos.push(LOADING); drawPhotos();
+      try { const p = await api.uploadPhoto(f); st.photos[st.photos.indexOf(LOADING)] = p; st.added.push(p); }
+      catch (err){ st.photos.splice(st.photos.indexOf(LOADING), 1); toast('Não deu para usar essa foto: ' + errMsg(err)); }
+      drawPhotos();
+    }
+  }
+  drawPhotos();
+
+  // campos
+  const name = el('input', { class:'inp', maxlength:40, value: me.name || '', placeholder:'Como você quer ser chamado(a)', autocomplete:'given-name' });
+  const handle = editHandle ? el('input', { class:'inp', maxlength:15, value: me.twitter || '', placeholder:'seuperfil', autocapitalize:'off', autocomplete:'off', spellcheck:'false' }) : null;
+  const birth = el('input', { class:'inp', type:'date', value: me.birth_date || '', max: maxBirth(), min:'1920-01-01' });
+  const bio = el('textarea', { class:'inp', maxlength:500, placeholder:'Conte um pouco sobre você, o que te trouxe para a Missão, o que gosta de fazer…' });
+  bio.value = me.bio || '';
+  const bioCount = el('div', { class:'hint counter' });
+  bio.addEventListener('input', () => { bioCount.textContent = `${bio.value.length}/500`; }); bioCount.textContent = `${bio.value.length}/500`;
+  const filNum = el('input', { class:'inp', maxlength:40, value: me.filiacao || '', placeholder:'Ex.: 123456', inputmode:'numeric', autocomplete:'off' });
+  const filWrap = el('label', { class:'field' }, el('span', {}, 'Número de filiação'), filNum);
+  filWrap.hidden = !st.filiado;
+  const pv = el('input', { class:'inp', maxlength:80, value: me.porta_voz || '', list:'pv-list', placeholder:'Quem você mais gosta de ouvir?', autocomplete:'off' });
+  const pvList = el('datalist', { id:'pv-list' }, (CFG.PORTA_VOZES || []).map(n => el('option', { value: n })));
+  const consent = onboarding ? el('input', { type:'checkbox' }) : null;
+
+  const saveBtn = el('button', { class:'btn btn-y', onclick: save }, onboarding ? 'Começar a deslizar' : 'Salvar perfil');
+
+  const handleField = editHandle
+    ? el('label', { class:'field' }, el('span', {}, 'Seu @ no X'), el('div', { class:'at' }, handle),
+        el('div', { class:'hint' }, DEMO ? 'Na demonstração qualquer @ serve.' : 'Aparece como “não verificado”: confira com a pessoa antes de confiar.'))
+    : el('div', { class:'field' }, el('span', {}, 'Seu @ no X'),
+        el('div', { class:'inp verified' }, '@' + me.twitter, icon('check'), el('small', {}, 'verificado pelo X')));
+
+  app.replaceChildren(
+    siteHead(onboarding ? null : 'perfil', el('button', { class:'link', onclick: logout }, 'Sair')),
+    el('main', { class:'main' },
+      el('div', { class:'wrap form' },
+        el('div', { class:'form-head' },
+          el('div', {},
+            el('h1', { class:'page-title' }, onboarding ? 'Monte seu perfil' : 'Editar perfil'),
+            el('p', { class:'page-sub' }, onboarding ? 'Só falta isso para você começar a deslizar.' : 'As mudanças aparecem para os outros assim que você salvar.')),
+          !onboarding && el('button', { class:'btn btn-ghost', onclick: cancel }, 'Cancelar')),
+        el('div', { class:'col-photos' },
+          el('div', { class:'sec-title' }, 'Fotos'), grid, phHint, fileIn),
+        el('div', { class:'col-fields' },
+          el('div', { class:'sec-title' }, 'Sobre você'),
+          el('div', { class:'two' },
+            el('label', { class:'field' }, el('span', {}, 'Nome'), name),
+            handleField),
+          el('div', { class:'two' },
+            el('label', { class:'field' }, el('span', {}, 'Data de nascimento'), birth, el('div', { class:'hint' }, 'Só a idade aparece no seu perfil. Precisa ter 18+.')),
+            el('div', { class:'field' }, el('span', {}, 'Sou'), seg([['F','Mulher'],['M','Homem']], st.sex, v => st.sex = v))),
+          el('label', { class:'field' }, el('span', {}, 'Bio'), bio, bioCount),
+          el('div', { class:'sec-title' }, 'Missão'),
+          el('div', { class:'two' },
+            el('div', { class:'field' }, el('span', {}, 'Filiação'),
+              seg([[true,'Sou filiado(a)'],[false,'Ainda não sou']], st.filiado, v => { st.filiado = v; filWrap.hidden = !v; })),
+            filWrap),
+          el('label', { class:'field' }, el('span', {}, 'Porta-voz favorito do partido'), pv, pvList),
+          el('div', { class:'sec-title' }, 'Quem você quer conhecer'),
+          el('div', { class:'two' },
+            el('div', { class:'field' }, el('span', {}, 'Mostrar'), seg([['F','Mulheres'],['M','Homens'],['T','Todos']], st.show_me, v => st.show_me = v)),
+            el('div', { class:'field' }, ageRange(st.age_min, st.age_max, (a, b) => { st.age_min = a; st.age_max = b; }))),
+          consent && el('label', { class:'check' }, consent,
+            el('span', {}, 'Tenho 18 anos ou mais e concordo que meu perfil — incluindo fotos, idade, apoio à Missão e filiação — fique visível para outros usuários do site, como explicado na ',
+              el('a', { href:'privacidade.html', target:'_blank', rel:'noopener', style:{ color:'var(--y)' } }, 'Política de privacidade'),
+              '. Posso excluir minha conta a qualquer momento.')))),
+      el('div', { class:'savebar' }, el('div', { class:'wrap' }, saveBtn))));
+
+  // se a pessoa sair pelo menu sem salvar, apaga as fotos novas que não foram usadas
+  leaveEditor = () => { if (st.added.length) api.removePhotos(st.added).catch(() => {}); };
+  async function cancel(){ go('perfil'); }
+  async function save(){
+    const h = editHandle ? handle.value.trim().replace(/^@/, '') : me.twitter;
+    const f = {
+      name: name.value.trim(), birth_date: birth.value || null, sex: st.sex || null, bio: bio.value.trim(),
+      filiado: st.filiado, filiacao: st.filiado ? filNum.value.trim() : null, porta_voz: pv.value.trim(),
+      show_me: st.show_me, age_min: st.age_min, age_max: st.age_max,
+      photos: st.photos.filter(p => p && p !== LOADING),
+    };
+    const problem =
+      st.photos.includes(LOADING) ? 'Espere as fotos terminarem de enviar.' :
+      !f.photos.length ? 'Adicione pelo menos 1 foto.' :
+      f.photos.length > MAX_FOTOS ? `O limite agora é ${MAX_FOTOS} fotos. Remova ${f.photos.length - MAX_FOTOS} para salvar.` :
+      !f.name ? 'Diga seu nome.' :
+      !HANDLE_RE.test(h || '') ? 'Informe um @ do X válido (letras, números e _).' :
+      !f.birth_date ? 'Informe sua data de nascimento.' :
+      ageOf(f.birth_date) < 18 ? 'O app é só para maiores de 18 anos.' :
+      !f.sex ? 'Escolha se você é homem ou mulher.' :
+      (f.filiado && !f.filiacao) ? 'Informe o número de filiação ou marque “Ainda não sou”.' :
+      (consent && !consent.checked) ? 'Marque a caixa de concordância para continuar.' : null;
+    if (problem) return toast(problem);
+    if (onboarding) f.consent_at = new Date().toISOString();
+    saveBtn.disabled = true;
+    try {
+      if (editHandle && h !== me.twitter) await api.claimHandle(h);
+      me = await api.saveMe(f);
+      leaveEditor = null;
+      if (st.removed.length) api.removePhotos(st.removed).catch(() => {});
+      deck = []; deckLoaded = false;
+      if (onboarding){ startRealtime(); loadMatches().catch(() => {}); }
+      toast(onboarding ? 'Perfil criado! Boa sorte 💛' : 'Perfil salvo');
+      go(onboarding ? 'descobrir' : 'perfil');
+    } catch (err){ toast(errMsg(err)); saveBtn.disabled = false; }
+  }
+}
+
+// =====================================================================
+//  TELA PRINCIPAL (Descobrir, Matches, Meu perfil)
+// =====================================================================
+function renderMain(t){
+  if (leaveEditor){ leaveEditor(); leaveEditor = null; }
+  tab = t || tab; openChatId = null; chatAppend = null; currentFling = null; mxUI = null;
+  if (location.hash !== '#' + tab) history.replaceState(null, '', '#' + tab);
+  const main = el('main', { class:'main' });
+  app.replaceChildren(siteHead(tab, el('button', { class:'link', onclick: logout }, DEMO ? 'Recomeçar demonstração' : 'Sair')), main);
+  syncHead(); refreshBadge();
+  window.scrollTo(0, 0);
+  if (tab === 'descobrir') renderDiscover(main);
+  else if (tab === 'matches') renderMatches(main);
+  else renderProfile(main);
+}
+
+// ---------- cartão de perfil ----------
+function cardEl(p, opt = {}){
+  let idx = 0;
+  const photos = fotosDe(p).map(x => api.photoUrl(x));
+  const ph = el('div', { class:'ph', role:'img', 'aria-label': 'Foto de ' + p.name });
+  const bars = el('div', { class:'bars' }, photos.length > 1 && photos.map(() => el('i')));
+  const show = () => { Object.assign(ph.style, bgUrl(photos[idx])); [...bars.children].forEach((b, i) => b.classList.toggle('on', i === idx)); };
+  const age = ageOf(p.birth_date);
+  const card = el('div', { class: 'card' + (opt.back ? ' back' : '') },
+    ph, bars,
+    el('div', { class:'stamp like' }, 'Curti'), el('div', { class:'stamp nope' }, 'Não'),
+    el('div', { class:'grad' }),
+    el('div', { class:'info' },
+      el('h2', {}, p.name, age != null && el('span', {}, age)),
+      el('div', { class:'chips' },
+        p.filiado ? el('span', { class:'chip y' }, fil(p)) : el('span', { class:'chip' }, 'Ainda não filiado(a)'),
+        p.porta_voz && el('span', { class:'chip' }, '📣 ' + p.porta_voz)),
+      p.bio && el('p', { class:'bio' }, p.bio)),
+    !opt.back && el('button', { class:'info-btn', 'aria-label':'Ver perfil completo', onpointerdown: e => e.stopPropagation(),
+      onclick: (e) => { e.stopPropagation(); openDetails(p); } }, icon('info')));
+  card._tap = (x) => {
+    if (photos.length < 2) return;
+    const r = card.getBoundingClientRect();
+    idx = (x - r.left < r.width / 2) ? Math.max(0, idx - 1) : Math.min(photos.length - 1, idx + 1);
+    show();
+  };
+  show();
+  return card;
+}
+
+function attachDrag(card, onDecide){
+  let sx = 0, sy = 0, dx = 0, dy = 0, dragging = false, moved = false;
+  const like = card.querySelector('.stamp.like'), nope = card.querySelector('.stamp.nope');
+  card.addEventListener('pointerdown', e => {
+    if (e.button > 0) return;
+    dragging = true; moved = false; sx = e.clientX; sy = e.clientY; dx = dy = 0;
+    card.setPointerCapture(e.pointerId); card.style.transition = 'none';
+  });
+  card.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    dx = e.clientX - sx; dy = e.clientY - sy;
+    if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
+    card.style.transform = `translate(${dx}px,${dy}px) rotate(${dx / 18}deg)`;
+    like.style.opacity = Math.max(0, Math.min(1, dx / 90));
+    nope.style.opacity = Math.max(0, Math.min(1, -dx / 90));
+  });
+  const end = (e) => {
+    if (!dragging) return; dragging = false;
+    if (!moved){ card.style.transform = ''; if (e.type === 'pointerup') card._tap(e.clientX); return; }
+    if (Math.abs(dx) > 110) onDecide(dx > 0, dy);
+    else { card.style.transition = 'transform .25s'; card.style.transform = ''; like.style.opacity = nope.style.opacity = 0; }
+  };
+  card.addEventListener('pointerup', end); card.addEventListener('pointercancel', end);
+}
+
+// ---------- Descobrir: filtros | cartão | detalhes ----------
+async function renderDiscover(main){
+  const stack = el('div', { class:'stack' });
+  const details = el('aside', { class:'panel', 'aria-label':'Perfil em destaque' });
+  const actions = el('div', { class:'actions' },
+    el('button', { class:'round no', 'aria-label':'Não curtir', title:'Não curtir (←)', onclick: () => currentFling && currentFling(false) }, icon('x')),
+    el('button', { class:'round yes', 'aria-label':'Curtir', title:'Curtir (→)', onclick: () => currentFling && currentFling(true) }, icon('heart')));
+  main.replaceChildren(el('div', { class:'wrap disc' },
+    filtersPanel(),
+    el('div', { class:'discover' }, stack, actions,
+      el('div', { class:'kbd-hint' }, 'Arraste o cartão, clique nos botões ou use as setas ', el('span', { class:'kbd' }, '←'), ' ', el('span', { class:'kbd' }, '→')),
+      el('div', { class:'mob-more only-mobile' },
+        el('button', { class:'link', onclick: () => details.scrollIntoView({ behavior:'smooth', block:'start' }) }, 'Ver detalhes e filtros ↓'))),
+    details));
+
+  const showDetails = (p) => {
+    if (!p){
+      details.replaceChildren(el('div', { class:'panel-title' }, 'Perfil'),
+        el('p', { class:'det-empty' }, 'Quando aparecer alguém, as fotos e os detalhes do perfil ficam aqui.'));
+      return;
+    }
+    details.replaceChildren(el('div', { class:'panel-title' }, 'Sobre ' + p.name),
+      el('div', { class:'thumbs' }, fotosDe(p).map((x, i) => el('img', { src: api.photoUrl(x, true), decoding:'async', alt: `Foto ${i + 1} de ${p.name}`,
+        loading:'lazy', draggable:'false', style:{ cursor:'zoom-in' }, onclick: () => openDetails(p) }))),
+      profileInfo(p));
+  };
+
+  if (!deckLoaded){
+    actions.style.visibility = 'hidden'; showDetails(null);
+    stack.append(el('div', { class:'empty' }, el('div', { class:'spin' })));
+    try { deck = (await api.deck()).filter(p => !swipedNow.has(p.id)); deckLoaded = true; }
+    catch (e){ stack.replaceChildren(el('div', { class:'empty' }, el('b', {}, 'Não deu para carregar'), el('span', {}, errMsg(e)),
+      el('button', { class:'btn btn-y', onclick: () => renderDiscover(main) }, 'Tentar de novo'))); return; }
+  }
+  if (tab !== 'descobrir' || !main.isConnected) return;
+  let busy = false;
+
+  function draw(){
+    stack.replaceChildren();
+    if (!deck.length){
+      currentFling = null; actions.style.visibility = 'hidden'; showDetails(null);
+      stack.append(el('div', { class:'empty' }, icon('heartBig'), el('b', {}, 'Ninguém novo por aqui'),
+        el('span', {}, 'Amplie a faixa de idade nos filtros ao lado ou volte mais tarde: gente nova entra todo dia.'),
+        el('button', { class:'btn btn-ghost', onclick: () => { deckLoaded = false; renderDiscover(main); } }, 'Recarregar')));
+      return;
+    }
+    actions.style.visibility = '';
+    const [a, b] = deck;
+    if (b) stack.append(cardEl(b, { back:true }));
+    const top = cardEl(a);
+    stack.append(top);
+    showDetails(a);
+    // fotos dos próximos 3 perfis e a 2ª foto do atual
+    deck.slice(1, 4).forEach(x => preload(api.photoUrl((x.photos || [])[0])));
+    preload(api.photoUrl((a.photos || [])[1]));
+    attachDrag(top, (liked, dy) => out(top, a, liked, dy));
+    currentFling = (liked) => out(top, a, liked, 0);
+  }
+
+  async function out(card, p, liked, dy){
+    if (busy) return; busy = true;
+    card.style.transition = 'transform .35s ease-out';
+    card.querySelector(liked ? '.stamp.like' : '.stamp.nope').style.opacity = 1;
+    card.style.transform = `translate(${(liked ? 1 : -1) * (window.innerWidth + 200)}px,${dy * 1.5}px) rotate(${liked ? 28 : -28}deg)`;
+    const back = stack.querySelector('.card.back');
+    if (back){ back.style.transition = 'transform .3s, opacity .3s'; back.style.transform = 'none'; back.style.opacity = '1'; }
+    deck.shift(); swipedNow.add(p.id);
+    const req = api.swipe(p.id, liked).catch(e => { toast(errMsg(e)); return null; });
+    setTimeout(() => { busy = false; if (main.isConnected && tab === 'descobrir') draw(); }, 300);
+    if (deck.length <= 3) api.deck().then(more => {
+      const have = new Set(deck.map(x => x.id));
+      more.forEach(x => { if (!have.has(x.id) && !swipedNow.has(x.id)) deck.push(x); });
+    }).catch(() => {});
+    const mid = await req;
+    if (mid){ justMatched.add(mid); showMatch(p, mid); loadMatches().catch(() => {}); }
+  }
+  draw();
+}
+
+function filtersPanel(){
+  let show = me.show_me || 'T', a = me.age_min || 18, b = me.age_max || 99;
+  const btn = el('button', { class:'btn btn-y full', onclick: async () => {
+    btn.disabled = true;
+    try { me = await api.saveMe({ show_me: show, age_min: a, age_max: b }); deck = []; deckLoaded = false; toast('Filtros aplicados'); renderMain('descobrir'); }
+    catch (err){ toast(errMsg(err)); btn.disabled = false; }
+  } }, 'Aplicar filtros');
+  return el('aside', { class:'panel', 'aria-label':'Filtros' },
+    el('div', { class:'panel-title' }, 'Filtros'),
+    el('div', { class:'field' }, el('span', {}, 'Mostrar'), seg([['F','Mulheres'],['M','Homens'],['T','Todos']], show, v => show = v)),
+    el('div', { class:'field' }, ageRange(a, b, (x, y) => { a = x; b = y; })),
+    btn,
+    el('p', { class:'hint' }, 'Você também só aparece para quem procura alguém do seu sexo e da sua idade.'));
+}
+
+function showMatch(p, mid){
+  const close = () => { ov.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  const ov = el('div', { class:'match', role:'dialog', 'aria-modal':'true', 'aria-label':'Deu match' },
+    el('h2', {}, 'Deu', el('br'), 'match!'),
+    el('div', { class:'pair' }, el('div', { style: firstPhoto(me) }), el('div', { style: firstPhoto(p) })),
+    el('p', {}, `Você e ${p.name} se curtiram.`),
+    el('button', { class:'btn btn-k', onclick: () => { close(); openChat({ match_id: mid, other: p }); } }, 'Mandar mensagem'),
+    el('button', { class:'btn btn-ghost-k', onclick: close }, 'Continuar deslizando'));
+  document.addEventListener('keydown', onKey);
+  document.body.append(ov);
+}
+
+// ---------- detalhes do perfil ----------
+function xLink(p){
+  if (!p.twitter) return null;
+  return el('a', { class:'xlink', href: 'https://x.com/' + encodeURIComponent(p.twitter), target:'_blank', rel:'noopener noreferrer' },
+    icon('xlogo'), '@' + p.twitter, p.verified ? icon('check') : el('span', { class:'unv' }, 'não verificado'));
+}
+const row = (label, value) => el('div', { class:'row' }, el('small', {}, label), el('div', {}, value));
+function profileInfo(p, opt = {}){
+  const age = ageOf(p.birth_date);
+  return el('div', {},
+    el('h2', { class:'det-name' }, p.name, age != null && el('span', {}, ', ' + age)),
+    xLink(p),
+    el('div', { class:'rows' },
+      row('Filiação', p.filiado ? fil(p) + (p.filiacao ? ' · nº ' + p.filiacao : '') : 'Ainda não é filiado(a)'),
+      p.porta_voz && row('Porta-voz favorito', p.porta_voz),
+      p.bio && row('Bio', p.bio)),
+    p.id !== api.uid && !opt.noReport && el('button', { class:'link danger', onclick: () => { opt.before && opt.before(); openReport(p, null); } }, 'Denunciar perfil'));
+}
+function openDetails(p, opt = {}){
+  const s = sheet(el('div', { class:'det' },
+    el('div', { class:'det-photos' }, fotosDe(p).map((x, i) => el('img', { src: api.photoUrl(x), alt: `Foto ${i + 1} de ${p.name}`, loading:'lazy', draggable:'false' }))),
+    profileInfo(p, { noReport: opt.noReport, before: () => s.close() })));
+  s.box.classList.add('wide');
+}
+
+// ---------- Matches: lista | conversa ----------
+async function renderMatches(main){
+  const list = el('div', { class:'panel mx-list', 'aria-label':'Seus matches' });
+  const chat = el('section', { class:'panel mx-chat' });
+  const root = el('div', { class:'wrap mx' }, list, chat);
+  mxUI = { list, chat, root };
+  main.replaceChildren(root);
+  chatPlaceholder();
+  list.replaceChildren(el('div', { class:'empty' }, el('div', { class:'spin' })));
+  try { await loadMatches(); }
+  catch (e){ list.replaceChildren(el('div', { class:'empty' }, el('b', {}, 'Não deu para carregar'), el('span', {}, errMsg(e)))); return; }
+  if (mxUI && mxUI.list === list) drawMatches();
+}
+function chatPlaceholder(){
+  if (!mxUI) return;
+  mxUI.root.classList.remove('chatting');
+  const has = matchesCache.length > 0;
+  mxUI.chat.replaceChildren(el('div', { class:'empty' }, icon('heartBig'),
+    el('b', {}, has ? 'Escolha uma conversa' : 'Nenhum match ainda'),
+    el('span', {}, has ? 'Clique em um dos seus matches à esquerda para conversar.' : 'Quando alguém que você curtiu também curtir você, a conversa aparece aqui.'),
+    !has && el('button', { class:'btn btn-y', onclick: () => go('descobrir') }, 'Ir deslizar')));
+}
+function drawMatches(){
+  if (!mxUI) return;
+  const list = mxUI.list;
+  if (!openChatId) chatPlaceholder();
+  if (!matchesCache.length){
+    list.replaceChildren(el('div', { class:'sec-title' }, 'Seus matches'),
+      el('p', { class:'hint', style:{ padding:'0 20px' } }, 'Ainda não tem ninguém aqui. Continue deslizando!'));
+    return;
+  }
+  const fresh = matchesCache.filter(m => !m.last_body), convs = matchesCache.filter(m => m.last_body);
+  list.replaceChildren(...[
+    fresh.length > 0 && [
+      el('div', { class:'sec-title' }, `Novos matches (${fresh.length})`),
+      el('div', { class:'new-row' }, fresh.map(m => el('button', { onclick: () => openChat(m), title: m.other.name,
+          style: m.match_id === openChatId ? { background:'var(--s2)' } : null },
+        el('span', { class:'av', style: firstPhoto(m.other) }), m.other.name)))],
+    el('div', { class:'sec-title' }, 'Conversas'),
+    convs.length > 0
+      ? convs.map(m => {
+          const on = m.match_id === openChatId, un = !on && isUnread(m);
+          return el('button', { class: 'conv' + (un ? ' unread' : '') + (on ? ' on' : ''), onclick: () => openChat(m), 'aria-current': on ? 'true' : null },
+            el('span', { class:'av', style: firstPhoto(m.other) }),
+            el('span', { class:'t' }, el('b', {}, m.other.name), el('p', {}, (m.last_sender === api.uid ? 'Você: ' : '') + m.last_body)),
+            un && el('span', { class:'udot', 'aria-label':'Não lida' }));
+        })
+      : el('p', { class:'hint', style:{ padding:'0 20px' } }, 'Mande a primeira mensagem para um dos seus novos matches.'),
+  ].flat(Infinity).filter(Boolean));
+}
+
+// ---------- conversa ----------
+async function openChat(m){
+  if (tab !== 'matches' || !mxUI) go('matches');
+  openChatId = m.match_id; currentFling = null;
+  drawMatches();
+  const p = m.other, age = ageOf(p.birth_date);
+  const msgs = el('div', { class:'msgs', 'aria-live':'polite' });
+  const ta = el('textarea', { rows:1, maxlength:1000, placeholder:'Escreva uma mensagem…', 'aria-label':'Mensagem' });
+  const sendBtn = el('button', { class:'send', 'aria-label':'Enviar', title:'Enviar', disabled:true, onclick: send }, icon('send'));
+  const view = el('div', { class:'chat', 'aria-label': 'Conversa com ' + p.name },
+    el('div', { class:'chat-top' },
+      el('button', { class:'icon-btn only-mobile', 'aria-label':'Voltar para a lista', title:'Voltar', onclick: () => close() }, icon('back')),
+      el('button', { class:'av', style: firstPhoto(p), 'aria-label':'Ver perfil de ' + p.name, title:'Ver perfil', onclick: () => openDetails(p, { noReport:true }) }),
+      el('div', { class:'who' }, el('b', {}, p.name + (age != null ? ', ' + age : '')), xLink(p)),
+      el('button', { class:'btn btn-ghost', style:{ minHeight:'40px', padding:'0 16px', fontSize:'13px' }, onclick: () => openDetails(p, { noReport:true }) }, 'Ver perfil'),
+      el('button', { class:'icon-btn', 'aria-label':'Mais opções', title:'Mais opções', onclick: menu }, icon('dots'))),
+    msgs,
+    el('div', { class:'composer-wrap' },
+      el('div', { class:'composer' }, ta, sendBtn),
+      el('div', { class:'chat-note' }, 'Só texto: fotos não são permitidas no chat. ', el('span', { class:'kbd-tip' }, 'Enter envia, Shift+Enter pula linha.'))));
+  mxUI.chat.replaceChildren(view);
+  mxUI.root.classList.add('chatting');
+
+  const emptyNote = el('div', { class:'chat-empty' }, el('b', {}, 'Deu match!'), `Diga oi para ${p.name}. Que tal perguntar quem é o porta-voz favorito?`);
+  const ids = new Set();
+  const add = (mm) => {
+    if (ids.has(mm.id)) return; ids.add(mm.id); emptyNote.remove();
+    msgs.append(el('div', { class: 'msg ' + (mm.sender === api.uid ? 'me' : 'them') }, mm.body, el('time', {}, hhmm(mm.created_at))));
+    msgs.scrollTop = msgs.scrollHeight;
+    markSeen(m.match_id, mm.created_at);
+  };
+  chatAppend = (mm) => { if (mm.match_id === m.match_id) { add(mm); refreshBadge(); } };
+  markSeen(m.match_id); refreshBadge();
+  try {
+    const list = await api.messages(m.match_id);
+    if (openChatId !== m.match_id) return;
+    list.forEach(add); if (!list.length) msgs.append(emptyNote);
+  } catch (e){ toast(errMsg(e)); }
+  ta.focus();
+
+  const autosize = () => { sendBtn.disabled = !ta.value.trim(); ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 140) + 'px'; };
+  ta.addEventListener('input', autosize);
+  ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); send(); } });
+  const noFiles = (e) => {
+    const dt = e.clipboardData || e.dataTransfer;
+    if (dt && [...(dt.items || [])].some(i => i.kind === 'file')){ e.preventDefault(); toast('Fotos não são permitidas no chat'); }
+  };
+  ta.addEventListener('paste', noFiles);
+  view.addEventListener('dragover', e => e.preventDefault());
+  view.addEventListener('drop', e => { e.preventDefault(); noFiles(e); });
+
+  async function send(){
+    const body = ta.value.trim(); if (!body) return;
+    ta.value = ''; autosize();
+    try { add(await api.send(m.match_id, body)); refreshMatchesView(); }
+    catch (e){ toast(errMsg(e)); ta.value = body; autosize(); }
+  }
+  function close(){
+    if (openChatId !== m.match_id) return;
+    openChatId = null; chatAppend = null;
+    chatPlaceholder(); refreshMatchesView();
+  }
+  function menu(){
+    const s = sheet(el('h3', { class:'sheet-title' }, p.name),
+      el('button', { class:'menu-item', onclick: () => { s.close(); openDetails(p, { noReport:true }); } }, 'Ver perfil'),
+      p.twitter && el('a', { class:'menu-item', href: 'https://x.com/' + encodeURIComponent(p.twitter), target:'_blank', rel:'noopener noreferrer', onclick: () => s.close() }, `Abrir @${p.twitter} no X`),
+      el('button', { class:'menu-item danger', onclick: async () => {
+        s.close();
+        if (!(await confirmBox('Desfazer match?', `A conversa com ${p.name} será apagada para os dois, e vocês não aparecem mais um para o outro.`, 'Desfazer match', true))) return;
+        try { await api.unmatch(m.match_id); toast('Match desfeito'); close(); } catch (e){ toast(errMsg(e)); }
+      } }, 'Desfazer match'),
+      el('button', { class:'menu-item danger', onclick: () => { s.close(); openReport(p, m, close); } }, 'Denunciar'));
+  }
+}
+
+function openReport(p, m, after){
+  const reasons = ['Perfil falso / se passando por outra pessoa', 'Menor de 18 anos', 'Assédio ou ofensas', 'Spam ou golpe', 'Outro motivo'];
+  let reason = reasons[0];
+  const txt = el('textarea', { class:'inp', maxlength:400, placeholder:'Detalhes (opcional)' });
+  const unm = m ? el('input', { type:'checkbox', checked:true }) : null;
+  const btn = el('button', { class:'btn btn-y full', onclick: async () => {
+    btn.disabled = true;
+    try {
+      await api.report(p.id, reason + (txt.value.trim() ? ': ' + txt.value.trim() : ''));
+      if (unm && unm.checked) await api.unmatch(m.match_id);
+      else if (!m && deck[0]?.id === p.id && currentFling) currentFling(false);
+      s.close(); toast('Denúncia enviada. Obrigado!');
+      if (unm && unm.checked && after) after();
+    } catch (e){ toast(errMsg(e)); btn.disabled = false; }
+  } }, 'Enviar denúncia');
+  const s = sheet(el('h3', { class:'sheet-title' }, 'Denunciar ' + p.name),
+    el('div', { role:'radiogroup' }, reasons.map((r, i) => el('label', { class:'radio' },
+      el('input', { type:'radio', name:'motivo', checked: i === 0, onchange: () => reason = r }), r))),
+    el('div', { style:{ height:'12px' } }), txt,
+    unm && el('label', { class:'check' }, unm, el('span', {}, 'Também desfazer o match')),
+    btn);
+}
+
+// ---------- Meu perfil ----------
+function renderProfile(main){
+  const preview = cardEl(me);
+  preview.classList.add('static');
+  preview.addEventListener('click', e => { if (!e.target.closest('.info-btn')) preview._tap(e.clientX); });
+  main.replaceChildren(el('div', { class:'wrap profile' },
+    el('div', { class:'preview' }, preview),
+    el('div', {},
+      el('h1', { class:'page-title' }, 'Meu perfil'),
+      el('p', { class:'page-sub' }, 'Ao lado está o seu cartão, do jeito que os outros veem. Clique nas laterais da foto para passar as fotos.'),
+      el('div', { class:'panel', style:{ marginTop:'24px' } }, profileInfo(me, { noReport:true }),
+        el('div', { class:'rows' },
+          row('Quem você quer conhecer', ({ F:'Mulheres', M:'Homens', T:'Todos' })[me.show_me || 'T'] + ', de ' + (me.age_min || 18) + ' a ' + ((me.age_max || 99) >= 70 ? '70+' : me.age_max) + ' anos'))),
+      el('div', { class:'prof-actions' },
+        el('button', { class:'btn btn-y', onclick: () => renderEditor(false) }, 'Editar perfil'),
+        el('button', { class:'btn btn-ghost', onclick: logout }, DEMO ? 'Recomeçar demonstração' : 'Sair')),
+      !DEMO && el('button', { class:'link danger', style:{ marginTop:'14px' }, onclick: deleteAccount }, 'Excluir minha conta'),
+      el('p', { class:'hint', style:{ marginTop:'18px' } }, 'Projeto independente de apoiadores, sem vínculo oficial com o Partido Missão. ',
+        el('a', { href:'privacidade.html', target:'_blank', rel:'noopener' }, 'Política de privacidade')))));
+}
+async function logout(){
+  if (leaveEditor){ leaveEditor(); leaveEditor = null; }
+  if (unsub){ unsub(); unsub = null; }
+  await api.logout().catch(() => {});
+  me = null; deck = []; deckLoaded = false; matchesCache = []; swipedNow = new Set(); mxUI = null; openChatId = null; chatAppend = null;
+  history.replaceState(null, '', location.pathname);
+  renderLanding(); window.scrollTo(0, 0);
+}
+async function deleteAccount(){
+  if (!(await confirmBox('Excluir sua conta?', 'Seu perfil, fotos, matches e mensagens serão apagados para sempre. Não dá para desfazer.', 'Excluir para sempre', true))) return;
+  try {
+    if (unsub){ unsub(); unsub = null; }
+    await api.deleteAccount(me.photos);
+    me = null; deck = []; deckLoaded = false; matchesCache = []; mxUI = null;
+    history.replaceState(null, '', location.pathname);
+    toast('Conta excluída'); renderLanding(); window.scrollTo(0, 0);
+  } catch (e){ toast(errMsg(e)); }
+}
+
+// ---------- janelas e confirmação ----------
+function sheet(...kids){
+  const box = el('div', { class:'sheet', role:'dialog', 'aria-modal':'true' },
+    el('button', { class:'icon-btn sheet-x', 'aria-label':'Fechar', title:'Fechar (Esc)', onclick: () => ctl.close() }, icon('xs')), ...kids);
+  const scrim = el('div', { class:'scrim', onclick: e => { if (e.target === scrim) ctl.close(); } }, box);
+  const onKey = (e) => { if (e.key === 'Escape') ctl.close(); };
+  const ctl = { box, onclose: null, close(){ if (!scrim.isConnected) return; scrim.remove(); document.removeEventListener('keydown', onKey); ctl.onclose && ctl.onclose(); } };
+  document.addEventListener('keydown', onKey);
+  document.body.append(scrim);
+  return ctl;
+}
+function confirmBox(title, text, okLabel, danger){
+  return new Promise(res => {
+    const s = sheet(el('h3', { class:'sheet-title' }, title), el('p', { class:'sheet-text' }, text),
+      el('div', { style:{ display:'flex', gap:'10px', marginTop:'8px' } },
+        el('button', { class:'btn btn-ghost', style:{ flex:'1' }, onclick: () => s.close() }, 'Cancelar'),
+        el('button', { class: 'btn ' + (danger ? 'btn-red' : 'btn-y'), style:{ flex:'1' }, onclick: () => { res(true); s.close(); } }, okLabel)));
+    s.onclose = () => res(false);
+  });
+}
+
+// ---------- teclado: ← não curtir, → curtir ----------
+document.addEventListener('keydown', e => {
+  if (!currentFling || tab !== 'descobrir' || openChatId) return;
+  if (document.querySelector('.scrim, .match') || /INPUT|TEXTAREA/.test(document.activeElement?.tagName)) return;
+  if (e.key === 'ArrowRight'){ e.preventDefault(); currentFling(true); }
+  if (e.key === 'ArrowLeft'){ e.preventDefault(); currentFling(false); }
+});
+
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# configuração real do seu projeto (copie de config.example.js)
+config.js
+.DS_Store
+Thumbs.db
+desktop.ini
